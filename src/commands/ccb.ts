@@ -28,10 +28,11 @@ export default class CCBCommand implements Command {
                         .setDescription('Season #')
                         .setRequired(true)
                         .addChoices(
-                            { name: 'poo', value: 'poo' },
+                            { name: 'po', value: 'po' },
                             { name: '1', value: '1' },
                             { name: '2', value: '2' },
                             { name: '3', value: '3' },
+                            { name: '4', value: '4' },
                             { name: '5', value: '5' },
                         )
                 )
@@ -61,7 +62,7 @@ export default class CCBCommand implements Command {
                 const name = interaction.options.getString('name').toLowerCase();
 
                 if (gameConsts.ccbStages.find(stage => [stage.name.toLowerCase(), stage.levelId.split('/')[stage.levelId.split('/').length - 1]].includes(name))) {
-                    const stage = await api.single('ccb/legacy', { query: name });
+                    const stage = await api.single('ccb/legacy/stage', { query: name });
 
                     if (!CCStageLegacy.isValid(stage))
                         return await interaction.reply({ content: 'That stage data doesn\'t exist!', ephemeral: true });
@@ -111,7 +112,7 @@ export default class CCBCommand implements Command {
         const page = parseInt(idArr[2]);
 
         const ccbEmbed = gameConsts.ccbStages.find(stage => stage.name.toLowerCase() === name)
-            ? await buildCCBLegacyMessage(await api.single('ccb/legacy', { query: name }), page)
+            ? await buildCCBLegacyMessage(await api.single('ccb/legacy/stage', { query: name }), page)
             : await buildCCBMessage(await api.single('ccb/stage', { query: name }), page);
         await interaction.update(ccbEmbed);
     }
@@ -119,7 +120,7 @@ export default class CCBCommand implements Command {
         const name = interaction.values[0];
 
         const ccbEmbed = gameConsts.ccbStages.find(stage => stage.name.toLowerCase() === name)
-            ? await buildCCBLegacyMessage(await api.single('ccb/legacy', { query: name }), 0)
+            ? await buildCCBLegacyMessage(await api.single('ccb/legacy/stage', { query: name }), 0)
             : await buildCCBMessage(await api.single('ccb/stage', { query: name }), 0);
         await interaction.update(ccbEmbed);
     }

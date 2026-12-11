@@ -48,7 +48,7 @@ type ObjectMap = {
     'base': T.Base;
     'cc': T.CCStageLegacy;
     'ccb': T.CCSeason;
-    'ccb/legacy': T.CCStageLegacy;
+    'ccb/legacy/stage': T.CCStageLegacy;
     'ccb/stage': T.CCStage;
     'define': T.Definition;
     'deployable': T.Deployable;
